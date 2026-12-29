@@ -5,8 +5,16 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-const checkIn = ref('')
-const checkOut = ref('')
+// 讀取暫存的預約草稿（資料不放在網址上）
+let savedDraft = null
+try {
+  savedDraft = JSON.parse(sessionStorage.getItem('petHotelBookingDraft') || 'null')
+} catch {
+  savedDraft = null
+}
+
+const checkIn = ref(savedDraft?.checkIn || '')
+const checkOut = ref(savedDraft?.checkOut || '')
 
 // 日期格式
 function formatDate(date) {
@@ -55,13 +63,12 @@ const canContinue = computed(() => {
 function nextStep() {
   if (!canContinue.value) return
 
-  router.push({
-    name: 'Rooms',
-    query: {
-      checkIn: checkIn.value,
-      checkOut: checkOut.value
-    }
-  })
+  sessionStorage.setItem(
+    'petHotelBookingDraft',
+    JSON.stringify({ checkIn: checkIn.value, checkOut: checkOut.value })
+  )
+
+  router.push({ name: 'Rooms' })
 }
 </script>
 
