@@ -23,6 +23,9 @@ try {
   savedDraft = null
 }
 
+const preferredPetType = ref(sessionStorage.getItem('petHotelPreferredPetType') || '')
+const showAllGroups = ref(false)
+
 const checkIn = computed(() => savedDraft?.checkIn || '')
 const checkOut = computed(() => savedDraft?.checkOut || '')
 
@@ -126,6 +129,12 @@ const petNames = {
   medium: '中型犬',
   large: '大型犬'
 }
+
+// 依首頁卡片選擇的種類，先只顯示該組房型
+const visibleRoomGroups = computed(() => {
+  if (!preferredPetType.value || showAllGroups.value) return roomGroups
+  return roomGroups.filter(group => group.type === preferredPetType.value)
+})
 
 // 各房型預訂數量
 const quantities = ref({})
@@ -263,6 +272,12 @@ function confirmRooms() {
 
       <header class="rooms-heading">
         <p class="eyebrow">BOOKING / STEP 02</p>
+        <ol class="booking-progress" aria-label="預約進度">
+          <li>1. 選擇日期</li>
+          <li class="active">2. 挑選房間</li>
+          <li>3. 填寫資料</li>
+          <li>4. 確認預約</li>
+        </ol>
         <h1>選擇適合毛孩的房間</h1>
         <p>依照毛孩的需求，挑選舒適的住宿空間。</p>
       </header>
@@ -279,9 +294,14 @@ function confirmRooms() {
         </div>
       </section>
 
+      <p class="preferred-note" v-if="preferredPetType && !showAllGroups">
+        已依你從首頁選擇的{{ preferredPetType === 'cat' ? '貓咪' : '狗狗' }}房型顯示。
+        <button type="button" class="show-all-button" @click="showAllGroups = true">顯示全部房型</button>
+      </p>
+
       <!-- 房型列表 -->
       <section
-        v-for="group in roomGroups"
+        v-for="group in visibleRoomGroups"
         :key="group.type"
         class="room-list-section"
       >
@@ -680,5 +700,38 @@ function confirmRooms() {
   .room-actions button {
     width: 100%;
   }
+}
+
+.booking-progress {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.booking-progress .active {
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.preferred-note {
+  margin: 18px 0 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.show-all-button {
+  border: none;
+  background: none;
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }
 </style>

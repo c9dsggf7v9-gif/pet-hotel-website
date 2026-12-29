@@ -37,6 +37,7 @@ const roomTypes = [
   {
     id: 1,
     tag: 'CAT COLLECTION',
+    petType: 'cat',
     title: '貓咪獨立房型',
     content: '從溫馨單人房到舒適景觀房，依照貓咪需求選擇。',
     image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85',
@@ -45,6 +46,7 @@ const roomTypes = [
   {
     id: 2,
     tag: 'DOG COLLECTION',
+    petType: 'dog',
     title: '狗狗舒適房型',
     content: '標準、寬敞與家庭房，依照毛孩體型及空間點數安排。',
     image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=85',
@@ -101,7 +103,7 @@ const bookingSteps = [
       <section class="hero" id="home">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> A HOME AWAY FROM HOME</p>
-          <h1>把想念的時間，<br><em>交給安心的照顧。</em></h1>
+          <h1>把想念的時間，<br><em>交給安心的<span class="no-break">照顧。</span></em></h1>
           <p class="hero-description">每一段旅程，都值得被好好照顧。為貓咪與狗狗準備舒適的住宿空間，讓毛孩自在生活，也讓你放心出發。</p>
           <div class="hero-actions">
             <RouterLink to="/booking/date" class="button button-primary">預約毛孩住宿 <span>↗</span></RouterLink>
@@ -128,7 +130,7 @@ const bookingSteps = [
           <span class="about-image-note">A PLACE TO FEEL AT HOME</span>
         </div>
         <div class="about-content">
-          <p class="eyebrow">A LITTLE ABOUT US / 02</p>
+          <p class="eyebrow">A LITTLE ABOUT US / 01</p>
           <h2>不只是暫住，<br>而是另一個<span>安心的家。</span></h2>
           <p class="about-description">毛日子相信，好的照顧藏在每個細節裡。從房間的選擇、熟悉的飲食，到每一項生活需求，我們希望讓毛孩在住宿期間，也能保有安心與自在。</p>
           <ul class="about-list">
@@ -142,7 +144,7 @@ const bookingSteps = [
 
       <section class="section services" id="services">
         <div class="section-heading heading-row">
-          <div><p class="eyebrow">OUR SERVICES / 01</p><h2>不同的毛孩，<br>都有適合自己的位置。</h2></div>
+          <div><p class="eyebrow">OUR SERVICES / 02</p><h2>不同的毛孩，<br>都有適合自己的位置。</h2></div>
           <p class="heading-description">我們依照毛孩的種類、體型與生活需求，安排合適的住宿空間，讓每一次入住都更自在。</p>
         </div>
         <div class="service-grid">
@@ -158,13 +160,13 @@ const bookingSteps = [
           <p>從房間空間到日常照護，找到最適合毛孩的住宿方式。</p>
         </div>
         <div class="room-grid">
-          <RoomCard v-for="room in roomTypes" :key="room.id" :tag="room.tag" :title="room.title" :content="room.content" :image="room.image" :link="room.link" />
+          <RoomCard v-for="room in roomTypes" :key="room.id" :tag="room.tag" :title="room.title" :content="room.content" :image="room.image" :link="room.link" :pet-type="room.petType || ''" />
         </div>
       </section>
 
       <section class="section booking-section" id="booking">
         <div class="section-heading">
-          <p class="eyebrow">HOW TO BOOK / 05</p>
+          <p class="eyebrow">HOW TO BOOK / 04</p>
           <h2>簡單四步驟，<br>把安心住宿安排好。</h2>
           <p>清楚的預約流程，讓你輕鬆完成每一個步驟。</p>
         </div>
@@ -181,7 +183,7 @@ const bookingSteps = [
 
       <section class="section notice-section" id="notice">
         <div class="section-heading">
-          <p class="eyebrow">A NOTE BEFORE STAY / 06</p>
+          <p class="eyebrow">A NOTE BEFORE STAY / 05</p>
           <h2>入住前的小提醒。</h2>
           <p>提前了解預約與照護事項，讓入住準備更順利。</p>
         </div>

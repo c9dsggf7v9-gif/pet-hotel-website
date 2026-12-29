@@ -194,6 +194,12 @@ function confirmReservation() {
 
         <header class="confirm-heading">
           <p class="eyebrow">BOOKING / STEP 04</p>
+          <ol class="booking-progress" aria-label="預約進度">
+            <li>1. 選擇日期</li>
+            <li>2. 挑選房間</li>
+            <li>3. 填寫資料</li>
+            <li class="active">4. 確認預約</li>
+          </ol>
           <h1>確認預約資料</h1>
           <p>請仔細確認以下資訊，送出後無法直接修改。</p>
         </header>
@@ -656,4 +662,7 @@ function confirmReservation() {
     gap: 5px;
   }
 }
+
+.booking-progress{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:14px 0 4px;padding:0;list-style:none;color:var(--muted);font-size:.85rem}
+.booking-progress .active{color:var(--green-dark);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 </style>

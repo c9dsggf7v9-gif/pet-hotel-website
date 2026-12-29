@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 
-defineProps({
+const props = defineProps({
   petType: { type: String, required: true },
   number: { type: String, required: true },
   title: { type: String, required: true },
@@ -9,10 +9,13 @@ defineProps({
   image: { type: String, required: true },
   price: { type: String, required: true }
 })
+function rememberPetType() {
+  sessionStorage.setItem('petHotelPreferredPetType', props.petType)
+}
 </script>
 
 <template>
-  <RouterLink to="/booking/date" class="service-card">
+  <RouterLink to="/booking/date" class="service-card" @click="rememberPetType">
     <div class="service-image"><img :src="image" :alt="title" loading="lazy"><span class="service-arrow">↗</span></div>
     <div class="service-info">
       <span class="service-number">{{ number }}</span>
