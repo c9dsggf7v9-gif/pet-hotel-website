@@ -1,7 +1,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 
 // 貓咪房型圖片（圖片放在 src/assets）
 import catSingleImage from '../assets/cat-single.png'
@@ -13,11 +13,18 @@ import dogStandardImage from '../assets/dog-standard.png'
 import dogSpaciousImage from '../assets/dog-spacious.png'
 import dogFamilyImage from '../assets/dog-family.png'
 
-const route = useRoute()
 const router = useRouter()
 
-const checkIn = computed(() => route.query.checkIn || '')
-const checkOut = computed(() => route.query.checkOut || '')
+// 從暫存草稿讀取日期（資料不放在網址上）
+let savedDraft = null
+try {
+  savedDraft = JSON.parse(sessionStorage.getItem('petHotelBookingDraft') || 'null')
+} catch {
+  savedDraft = null
+}
+
+const checkIn = computed(() => savedDraft?.checkIn || '')
+const checkOut = computed(() => savedDraft?.checkOut || '')
 
 // 房型資料
 const roomGroups = [
@@ -217,13 +224,7 @@ function decreaseRoom(room) {
 
 // 返回日期頁
 function goBack() {
-  router.push({
-    name: 'Date',
-    query: {
-      checkIn: checkIn.value,
-      checkOut: checkOut.value
-    }
-  })
+  router.push({ name: 'Date' })
 }
 
 // 前往毛孩資料頁
@@ -239,18 +240,20 @@ function confirmRooms() {
     return
   }
 
-  router.push({
-    name: 'Info',
-    query: {
+  sessionStorage.setItem(
+    'petHotelBookingDraft',
+    JSON.stringify({
       checkIn: checkIn.value,
       checkOut: checkOut.value,
-      rooms: JSON.stringify(selectedRooms.value),
+      rooms: selectedRooms.value,
       totalRooms: totalRooms.value,
       minPets: minPets.value,
       maxPets: maxPets.value,
       totalPrice: totalPrice.value
-    }
-  })
+    })
+  )
+
+  router.push({ name: 'Info' })
 }
 </script>
 

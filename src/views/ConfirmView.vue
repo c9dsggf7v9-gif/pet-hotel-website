@@ -87,15 +87,17 @@ function goBack() {
     return
   }
 
-  router.push({
-    name: 'Info',
-    query: {
+  sessionStorage.setItem(
+    'petHotelBookingDraft',
+    JSON.stringify({
       checkIn: reservation.value.checkIn,
       checkOut: reservation.value.checkOut,
-      rooms: JSON.stringify(reservation.value.rooms),
+      rooms: reservation.value.rooms,
       totalPrice: reservation.value.totalPrice
-    }
-  })
+    })
+  )
+
+  router.push({ name: 'Info' })
 }
 
 // 模擬確認預約

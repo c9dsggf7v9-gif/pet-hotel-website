@@ -1,9 +1,16 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 
-const route = useRoute()
 const router = useRouter()
+
+// 從暫存草稿讀取日期與房型（資料不放在網址上）
+let savedDraft = null
+try {
+  savedDraft = JSON.parse(sessionStorage.getItem('petHotelBookingDraft') || 'null')
+} catch {
+  savedDraft = null
+}
 
 const petNames = {
   cat: '貓咪',
@@ -19,16 +26,10 @@ const petWeight = {
 }
 
 // 讀取房型資料
-const selectedRooms = computed(() => {
-  try {
-    return JSON.parse(route.query.rooms || '[]')
-  } catch {
-    return []
-  }
-})
+const selectedRooms = computed(() => savedDraft?.rooms || [])
 
-const checkIn = computed(() => route.query.checkIn || '')
-const checkOut = computed(() => route.query.checkOut || '')
+const checkIn = computed(() => savedDraft?.checkIn || '')
+const checkOut = computed(() => savedDraft?.checkOut || '')
 
 const nights = computed(() => {
   if (!checkIn.value || !checkOut.value) return 0
@@ -47,7 +48,7 @@ const totalRooms = computed(() =>
 )
 
 const totalPrice = computed(() =>
-  Number(route.query.totalPrice) || 0
+  Number(savedDraft?.totalPrice) || 0
 )
 
 // 將預訂房間展開成一間一間的房間
@@ -349,13 +350,7 @@ function submitInfo() {
 
 // 返回房型頁
 function goBack() {
-  router.push({
-    name: 'Rooms',
-    query: {
-      checkIn: checkIn.value,
-      checkOut: checkOut.value
-    }
-  })
+  router.push({ name: 'Rooms' })
 }
 </script>
 
