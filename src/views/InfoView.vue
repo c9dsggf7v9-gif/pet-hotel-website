@@ -360,6 +360,12 @@ function goBack() {
 
       <header class="info-heading">
         <p class="eyebrow">BOOKING / STEP 03</p>
+        <ol class="booking-progress" aria-label="預約進度">
+          <li>1. 選擇日期</li>
+          <li>2. 挑選房間</li>
+          <li class="active">3. 填寫資料</li>
+          <li>4. 確認預約</li>
+        </ol>
         <h1>填寫預約資料</h1>
         <p>留下聯絡資訊，讓我們為毛孩安排舒適的住宿。</p>
       </header>
@@ -1110,4 +1116,22 @@ function goBack() {
   font-weight: 700;
 }
 
+
+.booking-progress {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.booking-progress .active {
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 </style>
